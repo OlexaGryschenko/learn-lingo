@@ -1,0 +1,32 @@
+:root {
+  /* Базові кольори макета */
+  --color-text-primary: #121417;
+  --color-text-secondary: rgba(18, 20, 23, 0.7);
+  --color-text-muted: #8a8a89;
+  --color-bg-main: #ffffff;
+  --color-bg-secondary: #f8f8f8;
+  --color-price: #38cd3e;
+  --color-star: #ffc531;
+
+  /* 1. Жовта палітра (активна за замовчуванням) */
+  --color-accent: #f4c550;
+  --color-accent-light: #fbe9ba;
+
+  /* 2. Зелена (шавлієва) палітра */
+  /* --color-accent: #9fbaae;
+  --color-accent-light: #cbded3; */
+
+  /* 3. Блакитна палітра */
+  /* --color-accent: #9fb7ce;
+  --color-accent-light: #bfd6ea; */
+
+  /* 4. Рожева палітра */
+  /* --color-accent: #e0a39a;
+  --color-accent-light: #f2c0bd; */
+
+  /* 5. Персикова палітра */
+  /* --color-accent: #f0aa8d;
+  --color-accent-light: #f4c8ba; */
+
+  --transition-main: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
