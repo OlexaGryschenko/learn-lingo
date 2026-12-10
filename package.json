@@ -12,6 +12,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",
     "firebase": "^13.4.0",
+    "modern-normalize": "^3.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.93.0",
