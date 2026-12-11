@@ -1,11 +1,26 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout/Layout';
+import PrivateRoute from './components/PrivateRoute/PrivateRoute';
+import HomePage from './pages/HomePage/HomePage';
+import TeachersPage from './pages/TeachersPage/TeachersPage';
+import FavoritesPage from './pages/FavoritesPage/FavoritesPage';
+
 export default function App() {
   return (
-    <main>
-      <h1>LearnLingo</h1>
-    </main>
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="teachers" element={<TeachersPage />} />
+        <Route
+          path="favorites"
+          element={
+            <PrivateRoute>
+              <FavoritesPage />
+            </PrivateRoute>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
   );
 }
-
-// Todo Редирект неіснуючих маршрутів (*): реалізуємо безпосередньо в App.jsx
-//  за допомогою <Navigate replace to="/"/> на кроці 3.3.2, 
-// щоб не створювати зайвих компонентів без вимог у ТЗ.

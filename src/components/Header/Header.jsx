@@ -2,7 +2,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../services/firebase';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../hooks/useAuth';
 import styles from './Header.module.css';
 
 
@@ -13,7 +13,7 @@ import styles from './Header.module.css';
 
 
 const Header = () => {
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
 
   const handleLogout = async () => {
     try {
@@ -51,32 +51,33 @@ const Header = () => {
         </nav>
 
         <div className={styles.authGroup}>
-          {user ? (
-            <>
-              <span className={styles.userEmail}>
-                {user.displayName || user.email}
-              </span>
-              <button
-                type="button"
-                className={styles.registerBtn}
-                onClick={handleLogout}
-              >
-                Log out
-              </button>
-            </>
-          ) : (
-            <>
-              <button type="button" className={styles.loginBtn}>
-                <svg className={styles.loginIcon} aria-hidden="true">
-                  <use href="/icons.svg#icon-log-in" />
-                </svg>
-                <span>Log in</span>
-              </button>
-              <button type="button" className={styles.registerBtn}>
-                Registration
-              </button>
-            </>
-          )}
+          {!isLoading &&
+            (user ? (
+              <>
+                <span className={styles.userEmail}>
+                  {user.displayName || user.email}
+                </span>
+                <button
+                  type="button"
+                  className={styles.registerBtn}
+                  onClick={handleLogout}
+                >
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <button type="button" className={styles.loginBtn}>
+                  <svg className={styles.loginIcon} aria-hidden="true">
+                    <use href="/icons.svg#icon-log-in" />
+                  </svg>
+                  <span>Log in</span>
+                </button>
+                <button type="button" className={styles.registerBtn}>
+                  Registration
+                </button>
+              </>
+            ))}
         </div>
       </div>
     </header>
