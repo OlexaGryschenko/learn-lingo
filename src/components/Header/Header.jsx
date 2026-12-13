@@ -7,11 +7,6 @@ import styles from './Header.module.css';
 
 
 
-// todo перевірте точні ID іконок у вашому файлі public/icons.svg
-//  (наприклад, #icon-ukraine та #icon-log-in)
-//  і за потреби підставте свої ідентифікатори.
-
-
 const Header = () => {
   const { user, isLoading } = useAuth();
 
@@ -28,7 +23,7 @@ const Header = () => {
 
   return (
     <header className={styles.header}>
-      <div className={styles.container}>
+      <div className={`container ${styles.headerWrapper}`}>
         <Link to="/" className={styles.logo}>
           <svg className={styles.logoIcon} aria-hidden="true">
             <use href="/icons.svg#icon-ukraine" />

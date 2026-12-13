@@ -3,10 +3,7 @@
   padding-bottom: 20px;
 }
 
-.container {
-  max-width: 1184px;
-  margin: 0 auto;
-  padding: 0 16px;
+.headerWrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -36,7 +33,7 @@
   gap: 28px;
 }
 
-.navLink {
+.navLink.active {
   font-weight: 400;
   font-size: 16px;
   line-height: 1.25;
@@ -74,6 +71,7 @@
   color: #121417;
   cursor: pointer;
   transition: color 0.2s ease;
+  font-family: inherit;
 }
 
 .loginBtn:hover,
@@ -99,6 +97,7 @@
   color: #ffffff;
   cursor: pointer;
   transition: background-color 0.2s ease;
+  font-family: inherit;
 }
 
 .registerBtn:hover,
