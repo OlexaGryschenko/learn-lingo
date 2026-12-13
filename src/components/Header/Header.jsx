@@ -1,18 +1,17 @@
 
 import { Link, NavLink } from 'react-router-dom';
-import { signOut } from 'firebase/auth';
-import { auth } from '../../services/firebase';
+import { logoutUser } from '../../services/authService';
 import { useAuth } from '../../hooks/useAuth';
 import styles from './Header.module.css';
 
 
 
-const Header = () => {
+const Header = ({ onOpenLogin, onOpenRegister }) => {
   const { user, isLoading } = useAuth();
 
   const handleLogout = async () => {
     try {
-      await signOut(auth);
+      await logoutUser();
     } catch (error) {
       console.error(error);
     }
@@ -62,13 +61,21 @@ const Header = () => {
               </>
             ) : (
               <>
-                <button type="button" className={styles.loginBtn}>
+                <button
+                  type="button"
+                  className={styles.loginBtn}
+                  onClick={onOpenLogin}
+                >
                   <svg className={styles.loginIcon} aria-hidden="true">
                     <use href="/icons.svg#icon-log-in" />
                   </svg>
                   <span>Log in</span>
                 </button>
-                <button type="button" className={styles.registerBtn}>
+                <button
+                  type="button"
+                  className={styles.registerBtn}
+                  onClick={onOpenRegister}
+                >
                   Registration
                 </button>
               </>
