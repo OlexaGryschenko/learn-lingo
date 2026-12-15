@@ -1,16 +1,29 @@
+import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Header from '../Header/Header';
-import styles from './Layout.module.css';
+import LoginModal from '../AuthModals/LoginModal';
+import RegisterModal from '../AuthModals/RegisterModal';
 
-const Layout = () => {
+export default function Layout() {
+  const [activeAuthModal, setActiveAuthModal] = useState(null);
+
   return (
-    <div className={styles.wrapper}>
-      <Header />
-      <main className={styles.main}>
+    <>
+      <Header
+        onOpenLogin={() => setActiveAuthModal('login')}
+        onOpenRegister={() => setActiveAuthModal('register')}
+      />
+      <main>
         <Outlet />
       </main>
-    </div>
-  );
-};
 
-export default Layout;
+      {activeAuthModal === 'login' && (
+        <LoginModal onClose={() => setActiveAuthModal(null)} />
+      )}
+
+      {activeAuthModal === 'register' && (
+        <RegisterModal onClose={() => setActiveAuthModal(null)} />
+      )}
+    </>
+  );
+}

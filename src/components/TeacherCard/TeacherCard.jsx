@@ -82,7 +82,7 @@ export default function TeacherCard({
             <button
               type="button"
               className={`${css.favoriteBtn} ${isFavorite ? css.favoriteActive : ''}`}
-              onClick={() => onToggleFavorite?.(teacher)}
+              onClick={() => onToggleFavorite?.(teacher.id)}
               aria-label={
                 isFavorite ? 'Remove from favorites' : 'Add to favorites'
               }
