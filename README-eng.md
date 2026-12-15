@@ -2,6 +2,8 @@
 
 A web application for finding and booking individual online lessons with foreign language tutors. Users can filter tutors by teaching language, student proficiency level, and hourly rate, save favorite tutors to a personal list, and book a trial lesson.
 
+[Live Demo](https://learn-lingo-ten-kappa.vercel.app/)
+
 ## Key Features
 
 - **Home Page (`/`):** Presents the platform's key advantages, statistics, and a call-to-action redirecting to the tutors catalog.
