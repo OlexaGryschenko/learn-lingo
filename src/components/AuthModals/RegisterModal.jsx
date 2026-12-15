@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { registerSchema } from '../../schemas/authSchemas';
 import { registerUser } from '../../services/authService';
@@ -27,6 +28,7 @@ export default function RegisterModal({ onClose }) {
     try {
       setAuthError('');
       await registerUser(values);
+      toast.success('Registration successful!');
       onClose();
     } catch (error) {
       if (error.code === 'auth/email-already-in-use') {

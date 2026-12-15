@@ -15,6 +15,9 @@ import HomePage from './pages/HomePage/HomePage';
 import TeachersPage from './pages/TeachersPage/TeachersPage';
 import FavoritesPage from './pages/FavoritesPage/FavoritesPage';
 
+import styles from './App.module.css';
+import { Toaster } from 'react-hot-toast';
+
 export default function App() {
   const { user } = useAuth();
   const [teachers, setTeachers] = useState([]);
@@ -91,6 +94,7 @@ export default function App() {
 
   return (
     <>
+    <Toaster position="top-right" />
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<HomePage />} />
@@ -128,8 +132,8 @@ export default function App() {
 
       {isAuthWarningOpen && (
         <Modal onClose={() => setIsAuthWarningOpen(false)}>
-          <div style={{ padding: '16px 0', textAlign: 'center' }}>
-            <h2 style={{ marginBottom: '12px' }}>Authorization required</h2>
+          <div className={styles.authWarning}>
+            <h2 className={styles.authWarningTitle}>Authorization required</h2>
             <p>
               This feature is available only for authorized users. Please log in
               or register to save favorite teachers.
