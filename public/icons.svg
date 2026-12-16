@@ -1,31 +1,5 @@
-<!-- <svg 
-  xmlns="http://www.w3.org/2000/svg">
-  <symbol id="icon-ukraine" viewBox="0 0 28 28">
-    <path d="M14 28C21.732 28 28 21.732 28 14C28 6.26801 21.732 0 14 0C6.26801 0 0 6.26801 0 14C0 21.732 6.26801 28 14 28Z" fill="#FFDA44" />
-    <path d="M0 14C0 6.26806 6.26806 0 14 0C21.7319 0 28 6.26806 28 14" fill="#338AF3" />
-  </symbol>
-  <symbol id="icon-log-in" viewBox="0 0 20 20" >
-    <path d="M12.5 2.5H13.5C14.9001 2.5 15.6002 2.5 16.135 2.77248C16.6054 3.01217 16.9878 3.39462 17.2275 3.86502C17.5 4.3998 17.5 5.09987 17.5 6.5V13.5C17.5 14.9001 17.5 15.6002 17.2275 16.135C16.9878 16.6054 16.6054 16.9878 16.135 17.2275C15.6002 17.5 14.9001 17.5 13.5 17.5H12.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#F4C550" />
-    <path d="M8.33333 5.83325L12.5 9.99992L8.33333 14.1666" fill="#D9D9D9" />
-    <path d="M8.33333 14.1666L12.5 9.99992L8.33333 5.83325M12.5 9.99992L2.5 9.99992" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#F4C550" />
-  </symbol>
-  
-  <symbol id="icon-chevron-down" viewBox="0 0 20 20" >
-       <path d="M1 1L6 6L11 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#121417"/>    
-    </symbol>
-  <symbol id="icon-close" viewBox="0 0 32 32" fill="none">
-  <path
-    d="M24 8L8 24M8 8L24 24"
-    stroke="currentColor"
-    stroke-width="2.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-</symbol>
-    
-</svg> -->
-
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  
   <symbol id="icon-ukraine" viewBox="0 0 28 28">
     <path d="M14 28C21.732 28 28 21.732 28 14C28 6.26801 21.732 0 14 0C6.26801 0 0 6.26801 0 14C0 21.732 6.26801 28 14 28Z" fill="#FFDA44" />
     <path d="M0 14C0 6.26806 6.26806 0 14 0C21.7319 0 28 6.26806 28 14" fill="#338AF3" />
@@ -47,11 +21,23 @@
   <symbol id="icon-star" viewBox="0 0 16 16">
     <path d="M7.99999 1.33334L10.06 5.50668L14.6667 6.18001L11.3333 9.42668L12.12 14.0133L7.99999 11.8467L3.87999 14.0133L4.66666 9.42668L1.33333 6.18001L5.93999 5.50668L7.99999 1.33334Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
   </symbol>
+  
 
   <symbol id="icon-heart" viewBox="0 0 26 26">
     <path d="M22.5766 4.99417C22.0233 4.44061 21.3663 4.00149 20.6432 3.70189C19.9201 3.4023 19.145 3.24811 18.3622 3.24811C17.5795 3.24811 16.8044 3.4023 16.0813 3.70189C15.3582 4.00149 14.7012 4.44061 14.1479 4.99417L12.9995 6.14251L11.8512 4.99417C10.7336 3.87654 9.21783 3.24866 7.63725 3.24866C6.05667 3.24866 4.54083 3.87654 3.42329 4.99417C2.30574 6.11172 1.67786 7.62756 1.67786 9.20814C1.67786 10.7887 2.30574 12.3046 3.42329 13.4221L4.57162 14.5704L12.9995 22.9983L21.4275 14.5704L22.5758 13.4221C23.1294 12.8688 23.5685 12.2118 23.8681 11.4887C24.1677 10.7656 24.3219 9.99051 24.3219 9.20776C24.3219 8.42501 24.1677 7.64993 23.8681 6.92684C23.5685 6.20375 23.1294 5.54672 22.5758 4.99334L22.5766 4.99417Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
   </symbol>
 
-  <symbol id="icon-close" viewBox="0 0 32 32" fill="none">
+  <symbol id="icon-close" viewBox="0 0 19 19">
+  <path
+    d="M1.25 1.25L17.25 17.25M17.25 1.25L1.25 17.25"
+    stroke="currentColor"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</symbol>
+
+  </svg>
+
     
 
