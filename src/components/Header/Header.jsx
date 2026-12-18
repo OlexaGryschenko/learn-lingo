@@ -1,8 +1,10 @@
-import { useState, useEffect } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { logoutUser } from '../../services/authService';
-import { useAuth } from '../../hooks/useAuth';
-import styles from './Header.module.css';
+import { useState, useEffect } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { logoutUser } from "../../services/authService";
+import { useAuth } from "../../hooks/useAuth";
+import styles from "./Header.module.css";
+import ThemeDot from "../ThemeDot/ThemeDot";
+
 
 const Header = ({ onOpenLogin, onOpenRegister }) => {
   const { user, isLoading } = useAuth();
@@ -10,17 +12,17 @@ const Header = ({ onOpenLogin, onOpenRegister }) => {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setIsMenuOpen(false);
+      if (e.key === "Escape") setIsMenuOpen(false);
     };
     if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
     } else {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     }
     return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isMenuOpen]);
 
@@ -60,8 +62,8 @@ const Header = ({ onOpenLogin, onOpenRegister }) => {
 
         <button
           type="button"
-          className={`${styles.burgerBtn} ${isMenuOpen ? styles.burgerOpen : ''}`}
-          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+          className={`${styles.burgerBtn} ${isMenuOpen ? styles.burgerOpen : ""}`}
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen((prev) => !prev)}
         >
@@ -70,7 +72,7 @@ const Header = ({ onOpenLogin, onOpenRegister }) => {
           <span />
         </button>
 
-        <div className={`${styles.menu} ${isMenuOpen ? styles.menuOpen : ''}`}>
+        <div className={`${styles.menu} ${isMenuOpen ? styles.menuOpen : ""}`}>
           <nav className={styles.nav} aria-label="Main navigation">
             <NavLink to="/" className={getNavLinkClass} onClick={closeMenu}>
               Home
@@ -89,8 +91,9 @@ const Header = ({ onOpenLogin, onOpenRegister }) => {
                 onClick={closeMenu}
               >
                 Favorites
-              </NavLink>
+              </NavLink>              
             )}
+            <ThemeDot/>
           </nav>
 
           <div className={styles.authGroup}>

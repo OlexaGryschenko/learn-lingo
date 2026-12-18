@@ -39,7 +39,7 @@
 
 .closeBtn:hover,
 .closeBtn:focus-visible {
-  color: var(--primary-color, #f4c550);
+  color: var(--color-accent);
   transform: scale(1.1);
 }
 

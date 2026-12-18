@@ -30,7 +30,7 @@
 
 .loadMoreBtn:hover,
 .loadMoreBtn:focus-visible {
-  background-color: var(--color-accent-hover);
+  background-color: var(--color-accent-light);
 }
 
 .statusText,

@@ -1,0 +1,20 @@
+/* ThemeDot.module.css */
+.dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--color-text-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 600ms ease,
+    transform var(--transition-main);
+}
+
+.dot:hover {
+  transform: scale(1.15);
+}
+
+.dot:active {
+  transform: scale(0.95);
+}

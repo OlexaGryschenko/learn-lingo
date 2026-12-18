@@ -102,12 +102,12 @@
 
 .navLink:hover,
 .navLink:focus {
-  color: var(--primary-color, #f4c550);
+  color: var(--color-accent);
 }
 
 .navLink.active {
   font-weight: 500;
-  color: var(--primary-color, #f4c550);
+  color: var(--color-accent);
 }
 
 .authGroup {
@@ -135,13 +135,13 @@
 
 .loginBtn:hover,
 .loginBtn:focus {
-  color: var(--primary-color, #f4c550);
+  color: var(--color-accent);
 }
 
 .loginIcon {
   width: 20px;
   height: 20px;
-  stroke: var(--primary-color, #f4c550);
+  stroke: var(--color-accent);
   fill: none;
 }
 
