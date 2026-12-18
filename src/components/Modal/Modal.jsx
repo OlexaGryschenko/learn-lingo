@@ -41,8 +41,8 @@ export default function Modal({ children, onClose }) {
           aria-label="Close modal"
         >
           <svg className={css.closeIcon}
-          width="32"
-          height="32"
+          width="19"
+          height="19"
           aria-hidden="true">
             <use href="/icons.svg#icon-close" />
           </svg>
