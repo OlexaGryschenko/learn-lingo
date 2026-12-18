@@ -1,30 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import css from './TeachersFilters.module.css';
+import { LANGUAGES, LEVELS, PRICES } from '../../constants/filters';
 
-const LANGUAGES = [
-  'All languages',
-  'French',
-  'English',
-  'German',
-  'Ukrainian',
-  'Polish',
-  'Spanish',
-  'Italian',
-  'Mandarin Chinese',
-  'Korean',
-];
 
-const LEVELS = [
-  'All levels',
-  'A1 Beginner',
-  'A2 Elementary',
-  'B1 Intermediate',
-  'B2 Upper-Intermediate',
-  'C1 Advanced',
-  'C2 Proficient',
-];
-
-const PRICES = ['All prices', '10', '20', '25', '30', '35', '40'];
 
 function CustomSelect({ label, value, options, onChange, formatOption, widthClass }) {
   const [isOpen, setIsOpen] = useState(false);
