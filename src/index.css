@@ -1,6 +1,6 @@
 body {
   min-width: 320px;
-  font-family: 'Roboto', sans-serif; /* або var(--font-family) */
+  font-family: 'Roboto', sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
