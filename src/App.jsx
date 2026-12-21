@@ -32,7 +32,7 @@ export default function App() {
       try {
         setIsLoading(true);
         setError(null);
-        const data = await fetchAllTeachers('teachers');
+        const data = await fetchAllTeachers();
         setTeachers(data);
       } catch (err) {
         setError(err.message || 'Failed to load teachers');
@@ -48,6 +48,8 @@ export default function App() {
     async function loadFavorites() {
       if (!user) {
         setFavoriteIds([]);
+        setSelectedTeacherForTrial(null);
+        setIsAuthWarningOpen(false);
         return;
       }
 
