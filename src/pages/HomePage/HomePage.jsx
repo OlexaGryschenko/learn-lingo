@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import heroImg from '../../assets/images/hero-girl.webp';
 import css from './HomePage.module.css';
-import { STATS } from '../../constants/stats';
+import { STATS } from '../../constants/homeStats';
 
 export default function HomePage() {
   return (

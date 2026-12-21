@@ -87,13 +87,6 @@
   object-fit: contain;
 }
 
-/* Stats block */
-.statsWrapper {
-  border-radius: 20px;
-  padding: 24px;
-  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect x='1' y='1' width='calc(100%25 - 2px)' height='calc(100%25 - 2px)' fill='none' rx='20' ry='20' stroke='%23F4C550' stroke-width='1.5' stroke-dasharray='15%2c 15' stroke-dashoffset='10' stroke-linecap='round'/%3e%3c/svg%3e");
-}
-
 .statsList {
   display: grid;
   grid-template-columns: 1fr;
@@ -122,6 +115,24 @@
   line-height: 1.29;
   letter-spacing: -0.02em;
   color: rgba(18, 20, 23, 0.7);
+}
+
+  .statsWrapper {
+  position: relative;
+  border-radius: 20px;
+  padding: 24px 20px;
+}
+
+.statsWrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-accent); /* колір теми */
+  mask: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect x='1' y='1' width='calc(100%25 - 2px)' height='calc(100%25 - 2px)' fill='none' rx='30' ry='30' stroke='black' stroke-width='1.5' stroke-dasharray='15%2c 15' stroke-dashoffset='10' stroke-linecap='round'/%3e%3c/svg%3e")
+    no-repeat center / 100% 100%;
+  -webkit-mask: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect x='1' y='1' width='calc(100%25 - 2px)' height='calc(100%25 - 2px)' fill='none' rx='30' ry='30' stroke='black' stroke-width='1.5' stroke-dasharray='15%2c 15' stroke-dashoffset='10' stroke-linecap='round'/%3e%3c/svg%3e")
+    no-repeat center / 100% 100%;
+  pointer-events: none;
 }
 
 /* Tablet */
@@ -161,11 +172,7 @@
     min-height: 440px;
   }
 
-  .statsWrapper {
-    border-radius: 30px;
-    padding: 32px 48px;
-    background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect x='1' y='1' width='calc(100%25 - 2px)' height='calc(100%25 - 2px)' fill='none' rx='30' ry='30' stroke='%23F4C550' stroke-width='1.5' stroke-dasharray='15%2c 15' stroke-dashoffset='10' stroke-linecap='round'/%3e%3c/svg%3e");
-  }
+
 
   .statsList {
     grid-template-columns: repeat(2, 1fr);
@@ -175,7 +182,12 @@
   .statsLabel {
     max-width: 96px;
   }
+  .statsWrapper {
+  border-radius: 30px;
+  padding: 32px 48px;
 }
+}
+
 
 /* Desktop */
 @media screen and (min-width: 1200px) {
@@ -212,4 +224,6 @@
     align-items: center;
     gap: 24px 32px;
   }
+
+ 
 }
