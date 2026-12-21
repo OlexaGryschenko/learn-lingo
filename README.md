@@ -118,10 +118,14 @@ VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
 VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
 VITE_FIREBASE_APP_ID=your_app_id
 Start the development server:
-
+``` 
 Bash
 npm run dev
-Design & Technical Specification
-Figma Design Mockup
 
-Technical Specification
+Design & Technical Specification
+
+* [Figma](https://www.figma.com/file/dewf5jVviSTuWMMyU3d8Mc/%D0%9F%D0%B5%D1%82-%D0%BF%D1%80%D0%BE%D1%94%D0%BA%D1%82-%D0%B4%D0%BB%D1%8F-%D0%9A%D0%A6?type=design&node-id=0-1&mode=design&t=jCmjSs9PeOjObYSc-0)
+
+* [Technical Specification](https://docs.google.com/document/d/1WGT-ZjS4s9O_ZduxQY9idWiULGBEOYr3skZGNDzhe44/edit)
+
+

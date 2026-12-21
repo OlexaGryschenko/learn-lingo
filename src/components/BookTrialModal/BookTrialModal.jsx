@@ -38,6 +38,9 @@ export default function BookTrialModal({ teacher, onClose }) {
     setIsSubmitted(true);
   };
 
+  const targetLanguage = teacher.languages?.[0] || 'a new language';
+
+
   return (
     <Modal onClose={onClose}>
       <div className={css.wrapper}>
@@ -76,7 +79,7 @@ export default function BookTrialModal({ teacher, onClose }) {
           <form className={css.form} onSubmit={handleSubmit(onSubmit)} noValidate>
             <fieldset className={css.fieldset}>
               <legend className={css.legend}>
-                What is your main reason for learning English?
+                What is your main reason for learning {targetLanguage}?
               </legend>
 
               <div className={css.radioGroup}>
