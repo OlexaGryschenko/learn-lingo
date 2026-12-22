@@ -69,21 +69,45 @@
   background-color: var(--color-accent-light);
 }
 .mediaCard {
- background-color: var(--color-accent-light);
-  border-radius: 20px;
-  overflow: hidden;
+  position: relative;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  min-height: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 30px;
+  background-color: var(--color-accent-light);
 }
 
 .heroImage {
-  display: block;
-  width: 100%;
+  position: relative;
+  z-index: 1;
+  width: 339px;
   height: auto;
-  max-width: 568px;
-  object-fit: contain;
+  margin-bottom: -65px;
+}
+
+.laptop {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 360px;
+  height: 176px;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(
+    180deg,
+    var(--theme-laptop-top) 0%,
+    var(--theme-laptop-bottom) 100%
+  );
+}
+
+.appleLogo {
+  width: 46px;
+  height: 56px;
+ fill: var(--color-accent-light)
 }
 
 .statsList {

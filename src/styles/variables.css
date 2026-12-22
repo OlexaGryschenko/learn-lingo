@@ -10,7 +10,8 @@
 
   --color-accent: #f4c550;
   --color-accent-light: #fbe9ba;
-
+  --theme-laptop-top: #eeb055;
+  --theme-laptop-bottom: #d08f38; 
   --palette-yellow: #f4c550;
   --palette-green: #9fbaae;
   --palette-blue: #9fb7ce;
@@ -23,19 +24,27 @@
 [data-theme='green'] {
   --color-accent: #9fbaae;
   --color-accent-light: #cbded3;
+  --theme-laptop-top: #295761;
+  --theme-laptop-bottom: #183e49; 
 }
 
 [data-theme='blue'] {
   --color-accent: #9fb7ce;
   --color-accent-light: #bfd6ea;
+  --theme-laptop-top: #314b6e;
+  --theme-laptop-bottom: #1f385a; 
 }
 
 [data-theme='pink'] {
   --color-accent: #e0a39a;
   --color-accent-light: #f2c0bd;
+  --theme-laptop-top: #b03f3e;
+  --theme-laptop-bottom: #982a27; 
 }
 
 [data-theme='peach'] {
   --color-accent: #f0aa8d;
   --color-accent-light: #f4c8ba;
+  --theme-laptop-top: #e17650;
+  --theme-laptop-bottom: #ca5b38; 
 }

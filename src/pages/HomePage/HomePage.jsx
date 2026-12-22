@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom';
-import heroImg from '../../assets/images/hero-girl.webp';
-import css from './HomePage.module.css';
-import { STATS } from '../../constants/homeStats';
+import { Link } from "react-router-dom";
+import heroImg from "../../assets/images/hero-girl.webp";
+import css from "./HomePage.module.css";
+import { STATS } from "../../constants/homeStats";
 
 export default function HomePage() {
   return (
@@ -10,14 +10,14 @@ export default function HomePage() {
         <div className={css.heroWrapper}>
           <div className={css.contentCard}>
             <h1 className={css.title}>
-              Unlock your potential with the best{' '}
+              Unlock your potential with the best{" "}
               <span className={css.highlight}>language</span> tutors
             </h1>
 
             <p className={css.description}>
-              Embark on an Exciting Language Journey with Expert Language Tutors:
-              Elevate your language proficiency to new heights by connecting with
-              highly qualified and experienced tutors.
+              Embark on an Exciting Language Journey with Expert Language
+              Tutors: Elevate your language proficiency to new heights by
+              connecting with highly qualified and experienced tutors.
             </p>
 
             <Link to="/teachers" className={css.ctaButton}>
@@ -28,12 +28,22 @@ export default function HomePage() {
           <div className={css.mediaCard}>
             <img
               src={heroImg}
-              alt="Smiling tutor working on a laptop"
+              alt="Smiling tutor"
               className={css.heroImage}
-              width="568"
-              height="530"
+              width="339"
+              height="339"
               fetchPriority="high"
             />
+            <div className={css.laptop}>
+              <svg
+                className={css.appleLogo}
+                width="46"
+                height="56"
+                aria-hidden="true"
+              >
+                <use href="/icons.svg#icon-apple" />
+              </svg>
+            </div>
           </div>
         </div>
 
