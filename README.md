@@ -85,7 +85,7 @@ learn-lingo/
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
-├── .env
+├── .env.example
 ├── .gitignore
 ├── index.html
 ├── package.json
