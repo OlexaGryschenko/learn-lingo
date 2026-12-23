@@ -1,37 +1,43 @@
 # LearnLingo
 
-A web application for finding and booking individual online lessons with foreign language tutors. Users can filter tutors by teaching language, student proficiency level, and hourly rate, save favorite tutors to a personal list, and book a trial lesson.
+A responsive React portfolio application for discovering, filtering, and booking online language tutors. Users can browse tutor profiles, save favorites, switch the visual theme, and submit trial lesson requests through a polished modal interface.
 
-[Live Demo](https://learn-lingo-ten-kappa.vercel.app/)
+[Live Demo](https://learn-lingo-ten-kappa.vercel.app/) · [GitHub Repository](https://github.com/OlexaGryschenko/learn-lingo)
 
 ## Key Features
 
-- **Home Page (`/`):** Presents the platform's key advantages, statistics, and a call-to-action redirecting to the tutors catalog.
-- **Tutors Catalog (`/teachers`):**
-  - Paginated tutor cards rendered in batches of 4 with a **Load more** button.
-  - Real-time filtering by teaching language, student proficiency level (`A1`–`C2`), and maximum hourly rate.
-  - Expandable tutor cards (**Read more**) revealing detailed teaching experience and student reviews.
-  - Trial lesson booking modal (**Book trial lesson**) with form validation.
-- **Authentication (Firebase Authentication):** User registration with profile display name update, login, logout, and automatic session persistence across page reloads.
-- **Favorites Page (`/favorites`):** Private route for authorized users displaying saved tutors, synchronized in real time with Firebase Realtime Database.
+- **Responsive tutor catalog:** Browse tutor cards with language, proficiency, rating, lesson count, price, experience, and reviews.
+- **Advanced filtering:** Filter tutors by teaching language, student level, and maximum hourly price with custom accessible dropdown controls.
+- **Load-more pagination:** Show tutors in batches of four to keep the catalog compact and easy to scan.
+- **Expanded teacher profiles:** Reveal full experience, student reviews, selected proficiency levels, and a trial lesson action.
+- **Firebase authentication:** Register with a display name, log in, persist sessions, and log out.
+- **Private favorites collection:** Save and remove favorite tutors, stored by user UID in Firebase Realtime Database.
+- **Trial lesson booking:** Submit a validated booking form through a modal with separate teacher and user details.
+- **Theme switcher:** Cycle between yellow, green, blue, pink, and peach palettes; the selected theme is persisted in `localStorage`.
+- **Responsive navigation:** Use a mobile-friendly header menu, protected routes, portal-based modals, toast feedback, and keyboard-dismissable overlays.
 
 ## Tech Stack
 
-- **Frontend:** React 19, Vite, React Router (`react-router-dom`)
-- **Forms & Validation:** React Hook Form (`react-hook-form`), Yup (`yup`), `@hookform/resolvers`
+- **Frontend:** React 19, React Router 7, Vite 8
 - **Backend / BaaS:** Firebase Authentication, Firebase Realtime Database
-- **Styling:** CSS Modules, `modern-normalize`, CSS Custom Properties, SVG Sprite
+- **Forms & Validation:** React Hook Form, Yup, `@hookform/resolvers`
+- **Feedback:** React Hot Toast
+- **Styling:** CSS Modules, CSS Custom Properties, `modern-normalize`, responsive layouts, SVG sprites
+- **Code Quality:** ESLint 9 with React Hooks and React Refresh plugins
 
 ## Project Structure
 
 ```text
 learn-lingo/
 ├── public/
+│   ├── apple-touch-icon.png
 │   ├── favicon.svg
-│   └── icons.svg
+│   ├── icons.svg
+│   └── og-image.jpg
 ├── src/
 │   ├── assets/
-│   │   └── hero.png
+│   │   └── images/
+│   │       └── hero-girl.webp
 │   ├── components/
 │   │   ├── AuthModals/
 │   │   │   ├── AuthModal.module.css
@@ -44,7 +50,8 @@ learn-lingo/
 │   │   │   ├── Header.jsx
 │   │   │   └── Header.module.css
 │   │   ├── Layout/
-│   │   │   └── Layout.jsx
+│   │   │   ├── Layout.jsx
+│   │   │   └── Layout.module.css
 │   │   ├── Modal/
 │   │   │   ├── Modal.jsx
 │   │   │   └── Modal.module.css
@@ -53,9 +60,16 @@ learn-lingo/
 │   │   ├── TeacherCard/
 │   │   │   ├── TeacherCard.jsx
 │   │   │   └── TeacherCard.module.css
-│   │   └── TeachersFilters/
-│   │       ├── TeachersFilters.jsx
-│   │       └── TeachersFilters.module.css
+│   │   ├── TeachersFilters/
+│   │   │   ├── TeachersFilters.jsx
+│   │   │   └── TeachersFilters.module.css
+│   │   └── ThemeDot/
+│   │       ├── ThemeDot.jsx
+│   │       └── ThemeDot.module.css
+│   ├── constants/
+│   │   ├── filters.js
+│   │   ├── homeStats.js
+│   │   └── themes.js
 │   ├── context/
 │   │   ├── AuthContext.js
 │   │   └── AuthProvider.jsx
@@ -80,36 +94,60 @@ learn-lingo/
 │   │   ├── firebase.js
 │   │   └── teachersService.js
 │   ├── styles/
-│   │   ├── global.css
 │   │   └── variables.css
 │   ├── App.jsx
+│   ├── App.module.css
 │   ├── index.css
 │   └── main.jsx
-├── .env.example
 ├── .gitignore
+├── README.md
+├── README-ukr.md
+├── eslint.config.js
 ├── index.html
+├── package-lock.json
 ├── package.json
 ├── vercel.json
 └── vite.config.js
+```
 
-Database Structure (Firebase Realtime Database)
-/teachers — collection of tutors (public read access).
+## Routes
 
-/users/{uid}/favorites — list of favorite tutor IDs for each user (read/write access restricted to the authenticated owner uid).
+- `/` — product overview and key platform statistics
+- `/teachers` — tutor catalog, filters, favorites, and trial booking
+- `/favorites` — authenticated user's saved tutor collection
 
-Local Setup
-Clone the repository:
+## Firebase Data Structure
 
-Bash
-git clone https://github.com/<your-username>/learn-lingo.git
+```text
+/teachers
+  {teacherId}
+
+/users/{uid}/favorites
+  {teacherId}: true
+```
+
+Tutor records are available for public reading. Favorite data is stored separately for each authenticated Firebase user.
+
+## Local Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/OlexaGryschenko/learn-lingo.git
 cd learn-lingo
-Install dependencies:
+```
 
-Bash
+### 2. Install dependencies
+
+```bash
 npm install
-Create a .env file in the root directory and add your Firebase configuration keys:
+```
 
-Code snippet
+### 3. Configure Firebase
+
+Create a `.env` file in the project root. It is intentionally excluded by `.gitignore`.
+
+```env
 VITE_FIREBASE_API_KEY=your_api_key
 VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain
 VITE_FIREBASE_DATABASE_URL=your_database_url
@@ -117,15 +155,26 @@ VITE_FIREBASE_PROJECT_ID=your_project_id
 VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
 VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
 VITE_FIREBASE_APP_ID=your_app_id
-Start the development server:
-``` 
-Bash
+```
+
+### 4. Start the development server
+
+```bash
 npm run dev
+```
 
-Design & Technical Specification
+The Vite development server will print the local URL in the terminal.
 
-* [Figma](https://www.figma.com/file/dewf5jVviSTuWMMyU3d8Mc/%D0%9F%D0%B5%D1%82-%D0%BF%D1%80%D0%BE%D1%94%D0%BA%D1%82-%D0%B4%D0%BB%D1%8F-%D0%9A%D0%A6?type=design&node-id=0-1&mode=design&t=jCmjSs9PeOjObYSc-0)
+## Available Scripts
 
-* [Technical Specification](https://docs.google.com/document/d/1WGT-ZjS4s9O_ZduxQY9idWiULGBEOYr3skZGNDzhe44/edit)
+```bash
+npm run dev      # Start the development server
+npm run build    # Create a production build
+npm run lint     # Run ESLint
+npm run preview  # Preview the production build locally
+```
 
+## Design Resources
 
+- [Figma Design](https://www.figma.com/design/dewf5jVviSTuWMMyU3d8Mc)
+- [Technical Specification](https://docs.google.com/document/d/1WGT-ZjS4s9O_ZduxQY9idWiULGBEOYr3skZGNDzhe44/edit)
