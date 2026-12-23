@@ -1,3 +1,4 @@
+```markdown
 # LearnLingo
 
 A responsive React portfolio application for discovering, filtering, and booking online language tutors. Users can browse tutor profiles, save favorites, switch the visual theme, and submit trial lesson requests through a polished modal interface.
@@ -178,3 +179,4 @@ npm run preview  # Preview the production build locally
 
 - [Figma Design](https://www.figma.com/design/dewf5jVviSTuWMMyU3d8Mc)
 - [Technical Specification](https://docs.google.com/document/d/1WGT-ZjS4s9O_ZduxQY9idWiULGBEOYr3skZGNDzhe44/edit)
+```
